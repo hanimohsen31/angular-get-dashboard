@@ -1,11 +1,8 @@
 {
   "hosting": {
+    "target": "dashboard-angular-400",
     "public": "dist/get-admin-dashboard",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
       {
         "source": "**",
