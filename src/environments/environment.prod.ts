@@ -1,5 +1,5 @@
 export const environment = {
-  production: false,
-  backendurl: 'http://127.0.0.1:5000',
+  production: true,
+  backendurl: 'https://node-server-seven-gamma.vercel.app/getDashboard',
   firebaseURL: 'https://dashboared-785a5-default-rtdb.firebaseio.com',
 };

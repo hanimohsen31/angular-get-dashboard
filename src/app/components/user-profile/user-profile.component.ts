@@ -12,7 +12,7 @@ import jwt_decode from 'jwt-decode';
 })
 export class UserProfileComponent implements OnInit {
   user: any;
-  subscription: Subscription;
+  subscription!: Subscription;
 
   constructor(
     private _AuthService: AuthService,
@@ -23,7 +23,7 @@ export class UserProfileComponent implements OnInit {
   ngOnInit(): void {
     this.subscription = this._AuthService.currentUserObservable.subscribe({
       next: (response: any) => {
-        this.user = jwt_decode<any>(response).sub;
+        this.user = jwt_decode<any>(response);
         if (response) {
           // change profile pic based on gender
           if (!this.user.image && this.user.gender == 'male') {

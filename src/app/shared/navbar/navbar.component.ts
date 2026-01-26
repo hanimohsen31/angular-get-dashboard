@@ -10,12 +10,12 @@ import { Subscription } from 'rxjs';
 })
 export class NavbarComponent implements OnInit {
   token: any;
-  subscription: Subscription;
+  subscription!: Subscription;
   isLoggedIn: any = false;
   user: any;
   username: any;
 
-  constructor(private _AuthService: AuthService) {}
+  constructor(private _AuthService: AuthService) { }
 
   ngOnInit(): void {
     this.subscription = this._AuthService.currentUserObservable.subscribe({
@@ -23,15 +23,18 @@ export class NavbarComponent implements OnInit {
         this.token = response;
         if (response) {
           this.isLoggedIn = true;
-          this.user = jwt_decode<any>(response).sub;
+          this.user = jwt_decode<any>(response);
           this.username = this.user?.fname + ' ' + this.user?.lname;
           // change profile pic based on gender
-          if (!this.user.image && this.user.gender == 'male') {
+          if (!this.user?.image && this.user?.gender == 'male') {
             this.user.image = 'assets/images/images/ma.png';
-          } else if (!this.user.image && this.user.gender == 'female') {
+          } else if (!this.user?.image && this.user?.gender == 'female') {
             this.user.image = 'assets/images/images/fa.png';
-          } else if (!this.user.image && !this.user.gender ){
-            this.user.image = 'assets/images/images/ma.png';
+          } else if (!this.user?.image && !this.user?.gender) {
+            this.user = {
+              ...this.user,
+              image: 'assets/images/images/ma.png'
+            }
           }
         }
       },

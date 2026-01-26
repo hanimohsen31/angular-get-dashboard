@@ -37,9 +37,10 @@ export class LoginComponent implements OnInit {
           this.error = response.message;
         } else if (response.status === 'success') {
           this._AuthService.updateCurrentUser(response.token);
-          
           // admin check
-          let rule = jwt_decode<any>(response.token)?.sub.rule;
+          console.log(response.token)
+          console.log(jwt_decode<any>(response.token))
+          let rule = jwt_decode<any>(response.token)?.rule;
           if (rule === 'admin') {
             this._AuthService.isAdmin.next(true);
             this.isAdmin = true;

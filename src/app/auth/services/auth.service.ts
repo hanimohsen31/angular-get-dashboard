@@ -24,7 +24,7 @@ export class AuthService {
       localStorage.setItem('userToken', token);
       this.currentUser.next(token);
       this.isLoggedin.next(true);
-      if (jwt_decode<any>(token).sub.rule == 'admin') {
+      if (jwt_decode<any>(token)?.rule == 'admin') {
         this.isAdmin.next(true);
       }
     }

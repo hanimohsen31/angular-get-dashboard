@@ -24,7 +24,7 @@ export class UsersService {
   getUser(id: any): Observable<any> {
     let url = environment.backendurl;
     let token: any = localStorage.getItem('userToken') || 'null';
-    let user = jwt_decode<any>(token)?.sub;
+    let user = jwt_decode<any>(token);
 
     if (this._AuthService.isAdmin.getValue()) {
       return this._HttpClient.get(url + '/user/' + id);

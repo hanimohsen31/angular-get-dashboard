@@ -73,7 +73,7 @@ export class UserEditComponent implements OnInit {
     this._UsersService.updateUser(this.id, data.value).subscribe({
       next: (response) => {
         let currentToken: any = localStorage.getItem('userToken');
-        if (this.id == jwt_decode<any>(currentToken).sub.id) {
+        if (this.id == jwt_decode<any>(currentToken)?.id) {
           this._AuthService.updateCurrentUser(response.token);
           this._Router.navigate(['/user-profile']);
         } else {
